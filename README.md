@@ -25,6 +25,7 @@ The files `*.ifc` in `real/` hold only anchors derived from these models.
 | `python gen_verify.py` | 4,400 comparison runs and error insertion |
 | `python gen_real.py <DigitalHub/Version_2>` | Regeneration and comparison of activity definitions |
 | `python second_building.py <clinic folder> <DigitalHub/Version_2>` | Second building and spacing limits |
+| `python plan_robustness.py <DigitalHub/Version_2> <clinic folder>` | Splits of work and wrong estimates of the relocation time (Tables 14 and 15) |
 | `python video_check.py` | Observed relocation times and replay test |
 
 ## Viewer
