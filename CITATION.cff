@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it."
+title: "BIM-DES-Robot: generating discrete event simulation models from BIM for construction robots"
+type: software
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Yi
+    given-names: Chang-Yong
+    affiliation: "Intelligent Construction Automation Center, Kyungpook National University"
+keywords: [BIM, IFC, discrete event simulation, construction robot]

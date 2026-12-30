@@ -1,0 +1,78 @@
+[
+ {
+  "b": "clinic",
+  "rule": "base",
+  "phase": "before",
+  "anchors": 1440,
+  "on_beam": 139,
+  "kinds": {
+   "HT": 150,
+   "PIPE": 347,
+   "RECT": 714,
+   "ROUND": 229
+  },
+  "positions": 401,
+  "reach": 1.0,
+  "per": 3.5910224438902745,
+  "single": 0.428927680798005,
+  "manual_h": 30.006549254618545,
+  "dedicated_breakeven": 1.37451171875
+ },
+ {
+  "b": "clinic",
+  "rule": "base",
+  "phase": "after",
+  "anchors": 1440,
+  "on_beam": 139,
+  "kinds": {
+   "HT": 150,
+   "PIPE": 347,
+   "RECT": 714,
+   "ROUND": 229
+  },
+  "positions": 417,
+  "reach": 0.9277777777777778,
+  "per": 3.2038369304556356,
+  "single": 0.5035971223021583,
+  "manual_h": 30.006549254618545,
+  "dedicated_breakeven": 1.23046875
+ },
+ {
+  "b": "clinic",
+  "rule": "standard",
+  "phase": "before",
+  "anchors": 1189,
+  "on_beam": 129,
+  "kinds": {
+   "HT": 146,
+   "PIPE": 347,
+   "RECT": 526,
+   "ROUND": 170
+  },
+  "positions": 357,
+  "reach": 1.0,
+  "per": 3.330532212885154,
+  "single": 0.4789915966386555,
+  "manual_h": 24.767120516436762,
+  "dedicated_breakeven": 1.26708984375
+ },
+ {
+  "b": "digitalhub",
+  "rule": "standard",
+  "phase": "before",
+  "anchors": 938,
+  "on_beam": 0,
+  "kinds": {
+   "HT": 91,
+   "PIPE": 87,
+   "RECT": 745,
+   "ROUND": 15
+  },
+  "positions": 330,
+  "reach": 0.9680170575692963,
+  "per": 2.7515151515151515,
+  "single": 0.5969696969696969,
+  "manual_h": 19.580550606676695,
+  "dedicated_breakeven": 1.0498046875
+ }
+]

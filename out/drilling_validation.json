@@ -1,0 +1,59 @@
+{
+ "runs": {
+  "holes": 1669,
+  "covered": 1.0,
+  "stations": 245,
+  "holes_per_station": 6.812244897959184,
+  "implied_relocation_min": 4.9052572485304795,
+  "des_holes_per_day": 301.5560335428221,
+  "manual_h": 34.719126268392834,
+  "dedicated_h": 44.2770116158328,
+  "breakeven_dedicated": 2.579345703125,
+  "best_station_crew_min": 31.25,
+  "top5_crew_min": 24.166666666666668
+ },
+ "uniform": {
+  "holes": 1669,
+  "covered": 1.0,
+  "stations": 285,
+  "holes_per_station": 5.856140350877193,
+  "implied_relocation_min": 4.216800090841991,
+  "des_holes_per_day": 301.55985736602173,
+  "manual_h": 34.75083034969522,
+  "dedicated_h": 44.27645017683457,
+  "breakeven_dedicated": 2.222900390625,
+  "best_station_crew_min": 17.5,
+  "top5_crew_min": 16.785714285714285
+ },
+ "corridor": {
+  "holes": 1669,
+  "covered": 1.0,
+  "stations": 147,
+  "holes_per_station": 11.353741496598639,
+  "implied_relocation_min": 8.175428747550798,
+  "des_holes_per_day": 301.48706453289554,
+  "manual_h": 34.71656242345048,
+  "dedicated_h": 44.28714054676515,
+  "breakeven_dedicated": 4.296875,
+  "best_station_crew_min": 48.75,
+  "top5_crew_min": 45.17857142857143
+ },
+ "DPR_runs": {
+  "holes": 541,
+  "holes_per_station": 3.8368794326241136,
+  "pred_per_day": 223.54953681336306,
+  "reported": 500
+ },
+ "DPR_uniform": {
+  "holes": 541,
+  "holes_per_station": 2.9562841530054644,
+  "pred_per_day": 209.08567710479105,
+  "reported": 500
+ },
+ "DPR_corridor": {
+  "holes": 541,
+  "holes_per_station": 5.577319587628866,
+  "pred_per_day": 205.54227220904687,
+  "reported": 500
+ }
+}

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+viewer/*/*.bin
+viewer/*/model.json
+real/view.ifc
+out/x.ifc

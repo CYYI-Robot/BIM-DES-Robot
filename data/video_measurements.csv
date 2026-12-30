@@ -1,0 +1,11 @@
+video,url,event,screen_start_s,screen_end_s,speed_low,speed_high,note
+nLink Robot competition,https://vimeo.com/120225025,drill withdrawals position 1 (s),32.0;41.5;51.0;60.5;70.25,,1,1,read from motion signal at 0.25 s
+nLink Robot competition,https://vimeo.com/120225025,drill dwell starts position 1 (s),24.5;34.1;43.6;53.1;62.6,,1,1,read from motion signal at 0.25 s
+nLink Robot competition,https://vimeo.com/120225025,relocation 1 idle,70.25,89.5,1,1,minus 2.1 s normal pause = 17.2 s
+nLink Robot competition,https://vimeo.com/120225025,drill withdrawals position 2 (s),91.1;93.0;94.9;96.8;98.7,,5,5,read at 0.1 s; confirms 5.03x
+nLink Robot competition,https://vimeo.com/120225025,relocation 2 idle,98.7,102.15,5,5,minus 2.1 s normal pause = 15.2 s
+Anchor robot 210611,https://www.youtube.com/watch?v=btq_WSCUXiw,retract + lower + wait,331,357,1,2.1,cap from two descents of the same lift (15.75-16.55 s and 10.3-10.9 s on screen)
+Anchor robot 210611,https://www.youtube.com/watch?v=btq_WSCUXiw,drive,357,376,1,3,playback speed not marked
+Anchor robot 210611,https://www.youtube.com/watch?v=btq_WSCUXiw,settle + raise,376,392.5,3,3,marked 3x in caption
+nLink Robot competition,https://vimeo.com/120225025,rule-based re-reading relocation 1 idle,70.2,89.5,1,1,signal above 3x median; net 17.5 s
+nLink Robot competition,https://vimeo.com/120225025,rule-based re-reading relocation 2 idle,98.7,102.02,5,5,signal above 3x median; net 14.7 s

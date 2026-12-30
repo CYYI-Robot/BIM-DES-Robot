@@ -1,0 +1,40 @@
+# BIM-DES-Robot
+
+Generates discrete event simulation models from IFC for construction robots. Robot activities come from the positions a robot can reach, not from building elements. This is the code for the paper "Generating Discrete Event Simulation Models from BIM for Construction Robots: Reach-Based Activities and Crew–Robot Work Allocation".
+
+## Install
+Python 3.13 was used. `pip install -r requirements.txt`
+
+## Building models
+They are not included. Download them from their publishers.
+- DigitalHub V2 (RWTH Aachen University, MIT license): https://github.com/RWTH-E3D/DigitalHub
+- Medical-dental clinic (buildingSMART, CC BY 4.0): https://github.com/buildingsmart-community/Community-Sample-Test-Files
+
+The files `*.ifc` in `real/` hold only anchors derived from these models.
+
+## Run
+| Command | Result |
+|---|---|
+| `python demo.py` | Short check on the steel case |
+| `python experiments.py` | Steel bolting experiments |
+| `python drill.py` | Synthetic ceiling drilling layouts |
+| `python real_bim.py <DigitalHub/Version_2>` | DigitalHub, services only |
+| `python real_bundle.py <DigitalHub/Version_2>` | DigitalHub with ceiling hangers |
+| `python gen_verify.py` | 4,400 comparison runs and error insertion |
+| `python gen_real.py <DigitalHub/Version_2>` | Regeneration and comparison of activity definitions |
+| `python second_building.py <clinic folder> <DigitalHub/Version_2>` | Second building and spacing limits |
+| `python video_check.py` | Observed relocation times and replay test |
+
+## Viewer
+    python viewer.py digitalhub <DigitalHub/Version_2>     # about 5 min
+    python -m http.server 8000 --directory viewer
+Open http://localhost:8000/?m=digitalhub . Use the left and right arrow keys to step through the simulated run. `viewer/app.js` is built from `viewer/src.js` with esbuild and contains three.js (MIT license).
+
+## Main files
+`ifc_reader.py` reads work points, `feasibility.py` and `real_bim.py` find robot positions, `generator.py` builds, checks and runs the model, and `des.py` is the hand-coded reference model. Input values and their sources are in `data/inputs.csv`. Results are in `out/` and `real/`. Code comments are partly in Korean. `README_ko.md` lists known limitations in detail.
+
+## License
+MIT. See `THIRD_PARTY.md` for data and libraries from others.
+
+## Limits
+Savings are simulated and are not site forecasts. Arm kinematics, safety distances, travel paths and moves between floors are not modeled.
