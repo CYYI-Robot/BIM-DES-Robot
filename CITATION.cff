@@ -4,6 +4,7 @@ title: "BIM-DES-Robot: generating discrete event simulation models from BIM for 
 type: software
 version: 1.0.0
 license: MIT
+repository-code: "https://github.com/CYYI-Robot/BIM-DES-Robot"
 authors:
   - family-names: Yi
     given-names: Chang-Yong
