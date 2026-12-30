@@ -1,0 +1,77 @@
+{
+ "base": {
+  "anchors": 5941,
+  "positions": 2002,
+  "reach": 0.9983167816865848,
+  "per": 2.9625374625374628,
+  "le2": 0.5274725274725275,
+  "manual_h": 123.72544084827307,
+  "dedicated_breakeven": 1.123046875,
+  "kinds": {
+   "HT": 669,
+   "PIPE": 420,
+   "RECT": 3378,
+   "ROUND": 1474
+  }
+ },
+ "level6": {
+  "anchors": 1715,
+  "positions": 668,
+  "reach": 1.0,
+  "per": 2.567365269461078,
+  "le2": 0.624251497005988,
+  "manual_h": 35.706462819354215,
+  "dedicated_breakeven": 0.97412109375
+ },
+ "level11": {
+  "anchors": 1530,
+  "positions": 443,
+  "reach": 1.0,
+  "per": 3.45372460496614,
+  "le2": 0.41309255079006774,
+  "manual_h": 31.888171122375173,
+  "dedicated_breakeven": 1.31591796875
+ },
+ "level16": {
+  "anchors": 1557,
+  "positions": 482,
+  "reach": 0.9993577392421323,
+  "per": 3.228215767634855,
+  "le2": 0.45228215767634855,
+  "manual_h": 32.47668859951674,
+  "dedicated_breakeven": 1.2255859375
+ },
+ "level21": {
+  "anchors": 1139,
+  "positions": 409,
+  "reach": 0.9920983318700615,
+  "per": 2.762836185819071,
+  "le2": 0.5819070904645477,
+  "manual_h": 23.758858582298704,
+  "dedicated_breakeven": 1.05712890625
+ },
+ "mismatch_of_60": 0.0,
+ "fit": {
+  "runs": 2236,
+  "fit": 1789.0,
+  "fit_anchors": 3193
+ },
+ "hospital_sprinklers": {
+  "anchors": 6689,
+  "positions": 2332,
+  "reach": 0.9947675287785918,
+  "per": 2.8533447684391082,
+  "le2": 0.5557461406518011,
+  "manual_h": 139.33707844090364,
+  "dedicated_breakeven": 1.0791015625
+ },
+ "hospital_after": {
+  "anchors": 5941,
+  "positions": 2043,
+  "reach": 0.9399091062110756,
+  "per": 2.733235438081253,
+  "le2": 0.5560450318159569,
+  "manual_h": 123.72544084827307,
+  "dedicated_breakeven": 1.03515625
+ }
+}

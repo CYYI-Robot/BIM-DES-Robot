@@ -4,7 +4,7 @@ const Q=new URLSearchParams(location.search), name=Q.get('m')||'digitalhub', $=i
 const J=p=>fetch(`${name}/${p}`).then(r=>r.json()), Bn=p=>fetch(`${name}/${p}`).then(r=>r.arrayBuffer());
 const COL={Walls:0xc9c5bd,Partitions:0xe3d3b8,Slabs:0xe2dfd8,Columns:0x8d8a84,Beams:0x8a97a6,Roof:0xb9b4aa,Coverings:0xdedad2,'Windows and glazing':0xa9c3cf,Doors:0xb08d62,Stairs:0xbab5ab,Ventilation:0x3f8fc4,Heating:0xd9822b,Sanitary:0x4c9a6a,Plumbing:0x4c9a6a};
 const C={robot:0x1f5fbf,crew:0xe06c1f,todo:0x8b8b8b,sel:0xd62f6b};
-const TITLES={digitalhub:'DigitalHub',clinic:'Medical-Dental Clinic'};
+const TITLES={digitalhub:'DigitalHub',clinic:'Medical-Dental Clinic',hospital:'West Riverside Hospital'};
 const [M,R,vb,fb]=await Promise.all([J('model.json'),J('run.json'),Bn('v.bin'),Bn('f.bin')]);
 const V=new Float32Array(vb),F=new Uint32Array(fb);
 const cv=$('gl'), rn=new THREE.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true}); rn.setPixelRatio(devicePixelRatio); rn.setClearColor(0xffffff);

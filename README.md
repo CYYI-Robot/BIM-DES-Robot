@@ -25,7 +25,9 @@ The files `*.ifc` in `real/` hold only anchors derived from these models.
 | `python gen_verify.py` | 4,400 comparison runs and error insertion |
 | `python gen_real.py <DigitalHub/Version_2>` | Regeneration and comparison of activity definitions |
 | `python second_building.py <clinic folder> <DigitalHub/Version_2>` | Second building and spacing limits |
-| `python plan_robustness.py <DigitalHub/Version_2> <clinic folder>` | Splits of work and wrong estimates of the relocation time (Tables 14 and 15) |
+| `python hospital.py <hospital folder>` | Third building (str, arc, mech, plumb, sprinkle .ifc of West Riverside Hospital; about 13 min) |
+| `python plan_robustness.py <DigitalHub/Version_2> <clinic folder> <hospital folder>` | Splits of work and wrong estimates of the relocation time (Tables 15 and 16) |
+| `python density_check.py <hospital folder>` | Density of anchors and saving (Table 14) |
 | `python video_check.py` | Observed relocation times and replay test |
 
 ## Viewer

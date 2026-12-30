@@ -2,6 +2,8 @@
 사용: python real_bim.py <DigitalHub/Version_2 폴더>"""
 import sys,json,itertools,collections,numpy as np,pandas as pd,ifcopenshell,ifcopenshell.geom as G,trimesh,shapely
 from shapely.ops import unary_union
+from scipy.spatial import cKDTree
+from scipy.spatial.distance import cdist
 from multiprocessing import Pool
 import ifcopenshell.util.element as ue,ifcopenshell.guid as gd
 import des,ifc_reader,drill; from experiments import best,fleet
@@ -91,7 +93,7 @@ def section(ms,z):
         if not len(q): continue
         ln=unary_union(shapely.set_precision(shapely.linestrings(np.round(q[:,:,:2],4)),1e-3))
         for p in shapely.get_parts(shapely.polygonize([ln])):
-            r=p.representative_point(); up=m.ray.intersects_location([[r.x,r.y,z]],[[0,0,1.]])[0]; dn=m.ray.intersects_location([[r.x,r.y,z]],[[0,0,-1.]])[0]
+            r=p.representative_point(); up=m.ray.intersects_location([[r.x,r.y,z]],[[0,0,1.]])[0].reshape(-1,3); dn=m.ray.intersects_location([[r.x,r.y,z]],[[0,0,-1.]])[0].reshape(-1,3)
             if len(np.unique(up[:,2].round(3)))%2==1 or len(np.unique(dn[:,2].round(3)))%2==1: P.append(p)
     return unary_union(P).buffer(.005) if P else shapely.Polygon()
 def stations(m,obst,slab,R=.9,clr=.45,grid=.25):
@@ -101,11 +103,11 @@ def stations(m,obst,slab,R=.9,clr=.45,grid=.25):
         ix=np.where((m["lvl"]==fl)&(P[:,2]-fl>=2.65)&(P[:,2]-fl<=5.))[0]
         if not len(ix): continue
         lo,hi=P[ix,:2].min(0)-1,P[ix,:2].max(0)+1; g=np.stack(np.meshgrid(np.arange(lo[0],hi[0],grid),np.arange(lo[1],hi[1],grid)),-1).reshape(-1,2)
-        d=np.sqrt(((g[:,None]-P[ix][None,:,:2])**2).sum(-1)); g=g[(d<=R).any(1)]
+        g=g[cKDTree(P[ix,:2]).query(g,distance_upper_bound=R*1.001)[0]<=R]
         g=g[~shapely.intersects_xy(low.buffer(clr),g[:,0],g[:,1])]                              # 벽·기둥 이격
         o=np.c_[g,np.full(len(g),fl+1.)]; h=ray.intersects_first(o,np.tile([0,0,-1.],(len(o),1)))>=0 # 바닥 슬래브 위
         zz=np.full(len(o),9.); loc,ri,_=ray.intersects_location(o,np.tile([0,0,-1.],(len(o),1))); np.minimum.at(zz,ri,o[ri,2]-loc[:,2]); g=g[h&(zz<1.4)]
-        cov=((g[:,None]-P[ix][None,:,:2])**2).sum(-1)<=R*R; a,b=np.nonzero(cov); shapely.prepare(high)
+        cov=cdist(g,P[ix,:2],"sqeuclidean")<=R*R; a,b=np.nonzero(cov); shapely.prepare(high)
         cov[a,b]=~shapely.intersects(shapely.linestrings(np.stack([g[a],P[ix][b,:2]],1)),high)      # 벽 너머 천공 금지
         left=np.ones(len(ix),bool)
         while len(g):

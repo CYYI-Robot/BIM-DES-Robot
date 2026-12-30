@@ -1,13 +1,15 @@
 """Exports an IFC building, its derived work points, robot positions and one simulated run to a browser viewer.
 usage: python viewer.py digitalhub <DigitalHub/Version_2 folder>
        python viewer.py clinic <folder with Clinic_*.ifc>
+       python viewer.py hospital <folder with str.ifc arc.ifc mech.ifc plumb.ifc>
 then:  python -m http.server 8000 --directory viewer   and open http://localhost:8000/?m=digitalhub"""
 import sys,os,json,glob,collections,multiprocessing,numpy as np,ifcopenshell,ifcopenshell.geom as G,ifcopenshell.util.element as ue
 CAT={"IfcSlab":"Slabs","IfcRoof":"Roof","IfcCovering":"Coverings","IfcColumn":"Columns","IfcBeam":"Beams","IfcMember":"Beams","IfcFooting":"Slabs","IfcDoor":"Doors","IfcWindow":"Windows and glazing","IfcCurtainWall":"Windows and glazing","IfcPlate":"Windows and glazing","IfcStair":"Stairs","IfcStairFlight":"Stairs","IfcRailing":"Stairs"}
 def heavy(e,path):
     """same split as in real_bim.py and second_building.py: walls that stand before the partitions are built"""
-    return "Structural" in path or ("Clinic" not in path and any(w in (e.Name or "") for w in("STB","Leichtbeton","WD")))
+    return "Structural" in path or path.endswith("str.ifc") or ("Clinic" not in path and not path.endswith("arc.ifc") and any(w in (e.Name or "") for w in("STB","Leichtbeton","WD")))
 def category(e,disc,path):
+    if disc=="Ventilation" and path.endswith("mech.ifc") and e.is_a().startswith("IfcPipe"): return "Heating"
     if disc!="Building": return disc
     if (e.Name or "").startswith("Sohle"): return None        # 1 mm ground surfaces outside the building
     if e.is_a("IfcWall"): return "Walls" if heavy(e,path) else "Partitions"
@@ -18,17 +20,17 @@ def props(e):
         for k,v in d.items():
             if k!="id" and isinstance(v,(str,int,float)) and str(v).strip(): q.setdefault(k,round(v,3) if isinstance(v,float) else v)
     return q
-def export(name,files,floors,soffit):
+def export(name,files,floors,soffit,dz=0.,skip=False):
     """files: [(path,discipline)]; floors: storey elevations used in the study"""
-    s=G.settings(); s.set("use-world-coords",True); V=[];F=[];els=[];nv=nf=0; info=[]
+    s=G.settings(); s.set("use-world-coords",True); s.set("disable-opening-subtractions",skip); V=[];F=[];els=[];nv=nf=0; info=[]
     for path,disc in files:
         f=ifcopenshell.open(path); cnt=collections.Counter(e.is_a() for e in f.by_type("IfcElement") if not e.is_a("IfcOpeningElement")); info.append(dict(file=os.path.basename(path),schema=f.schema,discipline=disc,mb=round(os.path.getsize(path)/1e6,1),classes=cnt.most_common(6),elements=sum(cnt.values())))
-        ex=f.by_type("IfcOpeningElement")+f.by_type("IfcSpace")+(f.by_type("IfcSite")); it=G.iterator(s,f,multiprocessing.cpu_count(),exclude=ex)
+        ex=f.by_type("IfcOpeningElement")+f.by_type("IfcSpace")+(f.by_type("IfcSite")); ex=ex+(f.by_type("IfcFurniture")+f.by_type("IfcBuildingElementProxy") if skip else []); it=G.iterator(s,f,multiprocessing.cpu_count(),exclude=ex)
         if not it.initialize(): continue
         while True:
             g=it.get(); e=f.by_id(g.id); c=category(e,disc,path)
             if c:
-                v=np.array(g.geometry.verts,np.float32).reshape(-1,3); t=np.array(g.geometry.faces,np.uint32).reshape(-1,3)
+                v=np.array(g.geometry.verts,np.float32).reshape(-1,3); v[:,2]-=dz; t=np.array(g.geometry.faces,np.uint32).reshape(-1,3)
                 if len(t):
                     zc=(v[:,2].min()+v[:,2].max())/2; z0=v[:,2].min(); fl=max([i for i,z in enumerate(floors) if zc>=z-.3],default=-1)
                     if fl>=0 and zc>soffit[fl]+(0.1 if disc!="Building" else 0) and fl+1<len(floors): fl=fl+1 if zc>=floors[fl+1]-.8 and disc=="Building" and c=="Slabs" else fl
@@ -53,6 +55,10 @@ if __name__=="__main__":
     if name=="digitalhub":
         lv,slab,ob,seg,*_=rb.prepare(folder); A,_=rb.anchors(rb.runs(seg)[0],slab,lv); rb.write("real/view.ifc",A,lv); m=ifc_reader.read("real/view.ifc"); A=A.sort_values(["run","fl"],kind="stable")
         S=rb.stations(m,ob["칸막이 전"],slab); fs=[(f"{folder}/DigitalHub_FM-{k}_v2.ifc",d) for k,d in(("ARC","Building"),("LFT","Ventilation"),("HZG","Heating"),("SAN","Sanitary"))]; sof=[-.37,3.5,7.4]
+    elif name=="hospital":
+        import hospital as h
+        m,S,A,ob,deck=h.case(folder,"hospital_base"); A=A.sort_values(["run","fl"],kind="stable"); lv=h.FL; sof=[z-.15 for z in h.FL[1:]]+[30.85]; fs=[(f"{folder}/{k}.ifc",d) for k,d in(("arc","Building"),("str","Building"),("mech","Ventilation"),("plumb","Plumbing"))]
+        simulation(name,m,S,A,pool,"Services only, before partitions"); export(name,fs,lv,sof,h.Z0,True); sys.exit()
     else:
         import shapely,second_building as sb
         slab,hard,beams,light,seg,*_=sb.load(folder); lv=[0.,4.57]; fp=shapely.unary_union([shapely.box(*b.bounds[0][:2],*b.bounds[1][:2]) if min(np.ptp(b.bounds[:,0]),np.ptp(b.bounds[:,1]))<.4 else shapely.MultiPoint(b.vertices[:,:2]).minimum_rotated_rectangle for b in beams if 4.2<b.bounds[1][2]<4.6])
