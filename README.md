@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25781066.svg)](https://doi.org/10.5281/zenodo.25781066)
 
-Generates discrete event simulation models from IFC for construction robots. Robot activities come from the positions a robot can reach, not from building elements. This is the code for the paper "Generating Discrete Event Simulation Models from BIM for Construction Robots: Reach-Based Activities and Crew–Robot Work Allocation".
+Generates discrete event simulation models from IFC for construction robots. Robot activities come from the positions a robot can reach, not from building elements. This is the code for the paper "Reach-Based Simulation of Construction Robots from Building Information Models: Ceiling Drilling and Steel Bolting in Buildings".
 
 ## Install
 Python 3.13 was used. `pip install -r requirements.txt`
@@ -11,6 +11,7 @@ Python 3.13 was used. `pip install -r requirements.txt`
 They are not included. Download them from their publishers.
 - DigitalHub V2 (RWTH Aachen University, MIT license): https://github.com/RWTH-E3D/DigitalHub
 - Medical-dental clinic (buildingSMART, CC BY 4.0): https://github.com/buildingsmart-community/Community-Sample-Test-Files
+- West Riverside Hospital (W. Solihin, CC BY 3.0): https://openifcmodel.cs.auckland.ac.nz/ . Rename the IFC4 files to str.ifc, arc.ifc, mech.ifc, plumb.ifc and sprinkle.ifc.
 
 The files `*.ifc` in `real/` hold only anchors derived from these models.
 

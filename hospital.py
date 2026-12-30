@@ -1,6 +1,6 @@
 """Third building: West Riverside Hospital (W. Solihin, Open IFC Model Repository, CC BY 3.0). Composite decks between Level 1 and Level 7A.
 usage: python hospital.py <folder with str.ifc arc.ifc mech.ifc plumb.ifc sprinkle.ifc>"""
-import sys,os,json,pickle,collections,numpy as np,pandas as pd,ifcopenshell,trimesh,shapely
+import sys,json,functools,collections,numpy as np,pandas as pd,ifcopenshell,trimesh,shapely
 import real_bim as rb,second_building as sb
 LV=[0.,6.,11.,16.,21.,26.]
 def segs(folder,k,off=None):
@@ -14,11 +14,11 @@ def segs(folder,k,off=None):
         kind="RECT" if "Rect" in nm else "ROUND" if "Duct" in nm else "HT" if "PVC" in nm else "PIPE"; c0[kind]+=1
         out.append(dict(sys=k,kind=kind,c=c,u=u,L=np.ptp(t),w=w,top=v[:,2].max(),bot=v[:,2].min(),id=e.GlobalId))
     return out,c0
-def load(folder,cache="/tmp/hospital.pkl"):
-    if os.path.exists(cache): return pickle.load(open(cache,"rb"))
+@functools.lru_cache(1)
+def load(folder):
     s=ifcopenshell.open(f"{folder}/str.ifc"); a=ifcopenshell.open(f"{folder}/arc.ifc"); ok=lambda v:[x for x in v if x is not None]
     slabs=[(e.Name,rb.mesh(e)) for e in s.by_type("IfcSlab")]; hard=ok([rb.mesh(e) for e in s.by_type("IfcColumn")+s.by_type("IfcWall")]); beams=ok([rb.mesh(e) for e in s.by_type("IfcBeam")]); light=ok([rb.mesh(e) for e in a.by_type("IfcWall")])
-    seg={k:segs(folder,k) for k in("mech","plumb","sprinkle")}; r=(slabs,hard,beams,light,seg); pickle.dump(r,open(cache,"wb")); return r
+    seg={k:segs(folder,k) for k in("mech","plumb","sprinkle")}; return slabs,hard,beams,light,seg
 Z0=165.81; FL=[0.,6.,11.,16.,21.,26.]          # Level 1..6, m above Level 1; soffits of the decks above are 0.15 m below the next level
 def shift(m): m=m.copy(); m.apply_translation([0,0,-Z0]); return m
 def model(folder,systems=("mech","plumb"),stage="before"):
