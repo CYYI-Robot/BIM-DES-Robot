@@ -32,6 +32,9 @@ The files `*.ifc` in `real/` hold only anchors derived from these models.
     python -m http.server 8000 --directory viewer
 Open http://localhost:8000/?m=digitalhub . Use the left and right arrow keys to step through the simulated run. `viewer/app.js` is built from `viewer/src.js` with esbuild and contains three.js (MIT license).
 
+## Bolting times
+Crew times for steel bolting follow Table 4 of Lim, Son and Lee (2011): 136, 929 and 306 min per tier for columns, girders and beams. Set the environment variable `STEEL_TIMES=table3` to use the task times in their Table 3 instead (1,046 min per tier). Version 1.0.0 used Table 3.
+
 ## Main files
 `ifc_reader.py` reads work points, `feasibility.py` and `real_bim.py` find robot positions, `generator.py` builds, checks and runs the model, and `des.py` is the hand-coded reference model. Input values and their sources are in `data/inputs.csv`. Results are in `out/` and `real/`. Code comments are partly in Korean. `README_ko.md` lists known limitations in detail.
 

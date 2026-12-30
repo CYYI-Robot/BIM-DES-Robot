@@ -23,11 +23,11 @@ const disc=new THREE.CircleGeometry(.9,40), ring=new THREE.RingGeometry(.84,.9,4
 const planG=new THREE.Group(); sc.add(planG);
 function circles(g,L,color,op){ L.forEach(s=>{ const a=new THREE.Mesh(disc,new THREE.MeshBasicMaterial({color,transparent:true,opacity:op,depthWrite:false})),b=new THREE.Mesh(ring,new THREE.MeshBasicMaterial({color})); for(const x of [a,b]){x.position.set(s.xyz[0],s.xyz[1],s.xyz[2]+.24); x.userData.f=s.xyz[2]; x.renderOrder=3; g.add(x)}})}
 circles(stG,R.stations,C.robot,.22); circles(planG,R.plan,C.robot,.12);
-// schematic robot and two workers
+// schematic robot and worker (the drilling crew is one worker)
 const box=(x,y,z,c)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(x,y,z),new THREE.MeshLambertMaterial({color:c})); return m};
 const rob=new THREE.Group(); {const a=box(1.0,.6,.45,0x1f5fbf); a.position.z=.3; const b=box(.28,.28,1.5,0x16458c); b.position.z=1.2; rob.add(a,b);} const arm=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1,10),new THREE.MeshLambertMaterial({color:0x16458c})); sc.add(rob,arm);
 const env=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,1,48,1,true),new THREE.MeshBasicMaterial({color:C.robot,transparent:true,opacity:.16,side:2,depthWrite:false})); env.rotation.x=Math.PI/2; const envG=new THREE.Group(); envG.add(env); env.renderOrder=4; sc.add(envG);
-const crew=new THREE.Group(); for(const dx of [-.4,.4]){const b=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.95,6,12),new THREE.MeshLambertMaterial({color:C.crew})); b.rotation.x=Math.PI/2; b.position.set(dx,0,.75); const h=new THREE.Mesh(new THREE.SphereGeometry(.17,14,10),new THREE.MeshLambertMaterial({color:0xf5c542})); h.position.set(dx,0,1.6); crew.add(b,h)} sc.add(crew);
+const crew=new THREE.Group(); for(const dx of [0]){const b=new THREE.Mesh(new THREE.CapsuleGeometry(.2,.95,6,12),new THREE.MeshLambertMaterial({color:C.crew})); b.rotation.x=Math.PI/2; b.position.set(dx,0,.75); const h=new THREE.Mesh(new THREE.SphereGeometry(.17,14,10),new THREE.MeshLambertMaterial({color:0xf5c542})); h.position.set(dx,0,1.6); crew.add(b,h)} sc.add(crew);
 const S={view:+(Q.get('v')||1),floor:Q.get('f')??'all',t:+(Q.get('t')||0),sel:Q.get('sel')||'',hide:new Set((Q.get('hide')||'').split(',').filter(Boolean))};
 const tag=(c)=>`<i style="background:#${c.toString(16).padStart(6,'0')}"></i>`, hm=t=>`${Math.floor(t/60)} h ${String(Math.floor(t%60)).padStart(2,'0')} min`, num=x=>x.toLocaleString('en-US');
 const fz=()=>S.floor==='all'?null:M.floors[+S.floor];

@@ -1,8 +1,14 @@
 """작업(task) 수준 DES 자동 생성·실행 (SimPy). 시간 단위: 분."""
-import numpy as np, simpy
-BOLT={"COLUMN":(6,7,8),"GIRDER":(9,10,11),"BEAM":(.5,1,1.5)}
+import os, numpy as np, simpy
+# 임태경·손창백·이동은(2011). 표 3: 부재당 요소작업 시간(삼각분포, 분). 표 4: 한 절의 본볼팅 소요시간(분)과 부재 수.
+# 표 3을 합하면 1,046분, 표 4는 1,370분(기둥 136, 거더 929, 작은보 306)이다. 표 4를 기준으로 삼고, 표 3의 분포 모양은 유지한 채 부재 종류별 평균을 맞춘다.
+_W3={"COLUMN":(6,7,8),"GIRDER":(9,10,11),"BEAM":(.5,1,1.5)}
+_M3={"COLUMN":(1,1.2,2),"GIRDER":(2,2.5,3),"BEAM":(.5,1,1.2)}
+_T4={"COLUMN":(136,12),"GIRDER":(929,51),"BEAM":(306,162)}
+STEEL_SCALE={k:(1. if os.environ.get("STEEL_TIMES")=="table3" else t/n/(sum(_W3[k])/3+sum(_M3[k])/3)) for k,(t,n) in _T4.items()}
+BOLT={k:tuple(x*STEEL_SCALE[k] for x in v) for k,v in _W3.items()}
 REF={"COLUMN":96,"GIRDER":52,"BEAM":6}   # 실측 시간이 대응하는 부재당 볼트 수
-MOVE={"COLUMN":(1,1.2,2),"GIRDER":(2,2.5,3),"BEAM":(.5,1,1.2)}
+MOVE={k:tuple(x*STEEL_SCALE[k] for x in v) for k,v in _M3.items()}
 tri=lambda r,t:r.triangular(*t)
 class Robot:
     def __init__(s,cycle=15.,tries=1.4,retry_s=12.5,ok=(60,61)): s.cycle,s.tries,s.retry_s,s.ok=cycle,tries,retry_s,ok   # 12.5=(20-15)/(1.4-1)

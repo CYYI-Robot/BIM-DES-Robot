@@ -76,7 +76,7 @@ if __name__=="__main__":
     # ---------- E5 민감도(3분 셋업 기준) ----------
     rows=[]
     for au in(False,True):
-        for nm,rob,ms,reach in [("기준",Robot(),1,None),("인력 시간 ×1.31 (논문 표4 총계에 맞춤)",Robot(),1370/an,None),("인력 시간 ×0.8",Robot(),.8,None),("재시도 1.8회 (하부플랜지)",Robot(tries=1.8),1,None),
+        for nm,rob,ms,reach in [("기준",Robot(),1,None),("인력 시간 ×0.8",Robot(),.8,None),("재시도 1.8회 (하부플랜지)",Robot(tries=1.8),1,None),
             ("성공률 13/14 (슬래브 시험)",Robot(ok=(13,14)),1,None),("도달거리 1.0 m",Robot(),1,1.0),("도달거리 1.8 m",Robot(),1,1.8)]:
             ss=feasibility.stations(m,"lift",reach=reach) if reach else S["lift"]
             rows.append(dict(auto=au,case=nm,stations=len(ss),coverage=sum(len(x["bolts"]) for x in ss)/len(m["mem"]),**best(pool,m,ss,3,1,au,rob,mscale=ms,n1=100)))
