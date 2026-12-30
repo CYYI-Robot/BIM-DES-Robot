@@ -1,5 +1,7 @@
 # BIM-DES-Robot
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25781066.svg)](https://doi.org/10.5281/zenodo.25781066)
+
 Generates discrete event simulation models from IFC for construction robots. Robot activities come from the positions a robot can reach, not from building elements. This is the code for the paper "Generating Discrete Event Simulation Models from BIM for Construction Robots: Reach-Based Activities and Crew–Robot Work Allocation".
 
 ## Install
